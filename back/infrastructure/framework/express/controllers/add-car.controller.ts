@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import { AddCarUseCase } from '@/application/usecases/add-car';
-import { Cars } from '@/domain/entities/cars';
+import { AddCarUseCase } from '@/application/usecases/AddCarUsecase';
+import { Car } from '@/domain/entities/CarEntity';
 import { InMemoryCarsRepository } from '@/infrastructure/repositories/in-memory/cars';
 
 export class AddCarController {
@@ -25,7 +25,7 @@ export class AddCarController {
       }
 
       // Création de l'entité Car
-      const car = new Cars(
+      const car = new Car(
         id,
         brand,
         model,

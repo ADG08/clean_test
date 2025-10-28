@@ -1,12 +1,12 @@
-import { Cars } from "@/domain/entities/cars";
-import { CarsRepositoryInterface } from "@/application/repositories/cars";
+import { Car } from "@/domain/entities/CarEntity";
+import { CarRepositoryInterface } from "@/application/ports/repositories/CarRepository";
 
-export class InMemoryCarsRepository implements CarsRepositoryInterface {
+export class InMemoryCarsRepository implements CarRepositoryInterface {
     public constructor(
-        private readonly cars: Array<Cars>
+        private readonly cars: Array<Car>
     ) {}
 
-    public async add(car: Cars): Promise<void> {
+    public async add(car: Car): Promise<void> {
         this.cars.push(car);
     }
 
@@ -20,18 +20,18 @@ export class InMemoryCarsRepository implements CarsRepositoryInterface {
         this.cars.splice(carsIndex, 1);
     }
 
-    public async update(car: Cars): Promise<void> {
+    public async update(car: Car): Promise<void> {
         const carsIndex = this.cars.findIndex(x => {
             return car.id === x.id;
         })
         this.cars[carsIndex] = car;
     }
 
-    public async getAll(): Promise<Cars[]> {
+    public async getAll(): Promise<Car[]> {
         return this.cars;
     }
 
-    public async getById(id: number): Promise<Cars | null> {
+    public async getById(id: number): Promise<Car | null> {
         return this.cars.find(x => {
             return id === x.id;
         }) || null;

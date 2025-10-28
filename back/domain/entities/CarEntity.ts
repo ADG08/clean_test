@@ -1,4 +1,4 @@
-export class Cars {
+export class Car {
     public constructor(
         public id: number,
         public brand: string,
